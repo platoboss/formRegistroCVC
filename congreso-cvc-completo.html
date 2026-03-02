@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VII Congreso · Culturas Vivas Comunitarias · Colombia 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#D42B2B;--amarillo:#F5C518;--verde:#1A7A3C;--azul:#1B3A6B;--naranja:#E8711A;--crema:#FAF3E0;--oscuro:#0F1A0A;--pasto:#E8711A;--cali:#1A7A3C;--medellin:#F5C518;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--oscuro);color:var(--crema);font-family:'Barlow',sans-serif;overflow-x:hidden;}
+.stripe{display:flex;height:5px;position:fixed;top:0;left:0;right:0;z-index:999;}
+.stripe div{flex:1;}.s1{background:var(--rojo)}.s2{background:var(--amarillo)}.s3{background:var(--verde)}.s4{background:var(--azul)}.s5{background:var(--naranja)}
+.view{display:none;}.view.active{display:block;}
+.topnav{position:fixed;top:5px;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;background:rgba(15,26,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.06);}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--amarillo);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:transparent;border:1px solid rgba(255,255,255,0.15);color:rgba(250,243,224,0.45);padding:7px 16px;cursor:pointer;transition:all 0.25s;}
+.nav-btn:hover{border-color:var(--amarillo);color:var(--amarillo);}
+.nav-count{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;background:var(--rojo);color:white;padding:5px 12px;}
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 20px 80px;overflow:hidden;background:linear-gradient(155deg,#0F1A0A 0%,#152510 45%,#0a1218 100%);}
+.hero-bg{position:absolute;inset:0;opacity:.055;background-image:repeating-linear-gradient(45deg,var(--amarillo) 0,var(--amarillo) 1px,transparent 0,transparent 50%),repeating-linear-gradient(-45deg,var(--rojo) 0,var(--rojo) 1px,transparent 0,transparent 50%);background-size:26px 26px;}
+.orb{position:absolute;border-radius:50%;opacity:.07;animation:orbFloat 15s ease-in-out infinite;}
+.orb1{width:650px;height:650px;background:var(--rojo);top:-220px;right:-180px;}
+.orb2{width:450px;height:450px;background:var(--amarillo);bottom:-120px;left:-120px;animation-delay:-6s;}
+.orb3{width:280px;height:280px;background:var(--verde);top:35%;left:4%;animation-delay:-11s;}
+@keyframes orbFloat{0%,100%{transform:translateY(0)scale(1);}50%{transform:translateY(-28px)scale(1.05);}}
+.ghost7{position:absolute;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(180px,28vw,360px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--amarillo);opacity:.055;right:-15px;top:50%;transform:translateY(-50%);user-select:none;pointer-events:none;}
+.hero-inner{position:relative;z-index:2;text-align:center;max-width:980px;}
+.badge{display:inline-block;background:var(--amarillo);color:var(--oscuro);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:7px 18px;margin-bottom:26px;animation:fadeUp .7s ease both;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(44px,8.5vw,96px);font-weight:900;line-height:.93;margin-bottom:12px;animation:fadeUp .7s ease .12s both;}
+.c-rojo{color:var(--rojo);}.c-am{color:var(--amarillo);}
+.hero-sup{font-family:'Barlow Condensed',sans-serif;font-weight:300;font-size:clamp(14px,2.2vw,22px);letter-spacing:5px;text-transform:uppercase;color:rgba(250,243,224,.6);margin-bottom:28px;animation:fadeUp .7s ease .24s both;}
+.hero-slogan{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,3.8vw,46px);color:var(--amarillo);margin-bottom:44px;animation:fadeUp .7s ease .36s both;}
+.sedes-row{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:44px;animation:fadeUp .7s ease .46s both;}
+.sede-pill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:16px 22px;text-align:center;min-width:170px;transition:all .3s;}
+.sede-pill:hover{transform:translateY(-4px);background:rgba(255,255,255,.09);}
+.sp-city{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:2px;}
+.sp-city.pasto{color:var(--pasto)}.sp-city.cali{color:var(--cali)}.sp-city.medellin{color:var(--medellin)}
+.sp-date{font-size:12px;opacity:.55;margin-top:3px;}.sp-cupo{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:600;margin-top:5px;}
+.hero-cta{display:inline-block;background:var(--rojo);color:white;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:3px;text-transform:uppercase;padding:17px 48px;border:none;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;animation:fadeUp .7s ease .56s both;}
+.hero-cta::before{content:'';position:absolute;inset:0;background:var(--amarillo);transform:translateX(-100%);transition:transform .3s;z-index:0;}
+.hero-cta:hover::before{transform:translateX(0);}.hero-cta:hover{color:var(--oscuro);transform:translateY(-3px);}
+.hero-cta span{position:relative;z-index:1;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+/* ABOUT */
+.about{background:var(--crema);color:var(--oscuro);padding:90px 20px;position:relative;overflow:hidden;}
+.about::before{content:'VII';position:absolute;font-family:'Playfair Display',serif;font-weight:900;font-size:280px;right:-20px;top:50%;transform:translateY(-50%);opacity:.04;color:var(--rojo);line-height:1;}
+.container{max-width:1080px;margin:0 auto;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.sec-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--rojo);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.sec-label::after{content:'';height:1px;background:var(--rojo);width:50px;}
+.about-h{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.12;margin-bottom:20px;}
+.about-p{font-size:15px;line-height:1.8;color:rgba(15,26,10,.68);}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.stat-box{background:var(--oscuro);color:var(--crema);padding:24px;position:relative;overflow:hidden;transition:transform .3s;}
+.stat-box:hover{transform:translateY(-4px);}
+.stat-box::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;}
+.stat-box:nth-child(1)::after{background:var(--amarillo)}.stat-box:nth-child(2)::after{background:var(--rojo)}
+.stat-box:nth-child(3)::after{background:var(--verde)}.stat-box:nth-child(4)::after{background:var(--naranja)}
+.stat-n{font-family:'Playfair Display',serif;font-size:46px;font-weight:900;line-height:1;}
+.stat-box:nth-child(1) .stat-n{color:var(--amarillo)}.stat-box:nth-child(2) .stat-n{color:var(--rojo)}
+.stat-box:nth-child(3) .stat-n{color:var(--verde)}.stat-box:nth-child(4) .stat-n{color:var(--naranja)}
+.stat-l{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-top:6px;}
+/* FORM SECTION */
+.form-sec{background:linear-gradient(140deg,#0F1A0A 0%,#14220e 50%,#0a1215 100%);padding:90px 20px;position:relative;overflow:hidden;}
+.form-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 50%,rgba(212,43,43,.08) 0%,transparent 50%),radial-gradient(circle at 85% 50%,rgba(26,122,60,.08) 0%,transparent 50%);}
+.form-hd{text-align:center;margin-bottom:50px;position:relative;z-index:1;}
+.form-hd h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,56px);font-weight:700;color:var(--crema);margin-bottom:12px;}
+.form-hd p{font-size:15px;color:rgba(250,243,224,.45);max-width:460px;margin:0 auto;line-height:1.6;}
+.reg-form{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);padding:46px 46px 40px;max-width:820px;margin:0 auto;position:relative;z-index:1;}
+.fsec-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--amarillo);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(245,197,24,.18);display:flex;align-items:center;gap:8px;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px;}
+.fg{display:flex;flex-direction:column;gap:7px;}.fg.full{grid-column:1/-1;}
+label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,243,224,.55);}
+input,select,textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:var(--crema);padding:13px 16px;font-family:'Barlow',sans-serif;font-size:14px;transition:all .25s;outline:none;appearance:none;-webkit-appearance:none;}
+select option{background:#1a2512;color:var(--crema);}
+input:focus,select:focus,textarea:focus{border-color:var(--amarillo);background:rgba(245,197,24,.05);box-shadow:0 0 0 3px rgba(245,197,24,.09);}
+input::placeholder,textarea::placeholder{color:rgba(250,243,224,.28);}
+textarea{resize:vertical;min-height:88px;}
+.fdivider{height:1px;background:rgba(255,255,255,.07);margin:28px 0;}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:14px;}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:all .2s;background:rgba(255,255,255,.02);}
+.chk-item:hover{border-color:rgba(245,197,24,.35);background:rgba(245,197,24,.04);}
+.chk-item.on{border-color:var(--amarillo);background:rgba(245,197,24,.09);}
+.chk-box{width:16px;height:16px;border:2px solid rgba(255,255,255,.25);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px;}
+.chk-item.on .chk-box{background:var(--amarillo);border-color:var(--amarillo);}
+.chk-item.on .chk-box::after{content:'\2713';color:var(--oscuro);font-size:10px;font-weight:900;}
+.chk-txt{font-size:12px;line-height:1.4;color:rgba(250,243,224,.72);}
+.need-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px;margin-top:14px;}
+.nd-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:all .2s;background:rgba(255,255,255,.02);}
+.nd-item:hover{border-color:rgba(232,113,26,.35);background:rgba(232,113,26,.04);}
+.nd-item.on{border-color:var(--naranja);background:rgba(232,113,26,.09);}
+.nd-box{width:16px;height:16px;border:2px solid rgba(255,255,255,.25);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.nd-item.on .nd-box{background:var(--naranja);border-color:var(--naranja);}
+.nd-item.on .nd-box::after{content:'\2713';color:white;font-size:10px;font-weight:900;}
+.nd-txt{font-size:12px;color:rgba(250,243,224,.72);}
+.sede-radio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:14px;}
+.sr-item{display:flex;align-items:flex-start;gap:10px;padding:14px;border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:all .2s;background:rgba(255,255,255,.02);}
+.sr-item.on-pasto{border-color:var(--pasto);background:rgba(232,113,26,.09);}
+.sr-item.on-cali{border-color:var(--cali);background:rgba(26,122,60,.09);}
+.sr-item.on-medellin{border-color:var(--medellin);background:rgba(245,197,24,.09);}
+.sr-item.on-todo{border-color:var(--rojo);background:rgba(212,43,43,.09);}
+.sr-dot{width:16px;height:16px;border:2px solid rgba(255,255,255,.25);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:2px;}
+.sr-inner{display:flex;flex-direction:column;flex:1;}
+.sr-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:1px;}
+.sr-dates{font-size:11px;opacity:.5;margin-top:2px;}
+.sr-country-info{font-size:11px;margin-top:5px;padding:4px 8px;border-radius:2px;}
+.sri-ok{background:rgba(26,122,60,.15);color:#5dd68c;}
+.sri-warn{background:rgba(212,43,43,.15);color:#ff9090;}
+.cupo-warning{display:none;padding:12px 16px;font-size:13px;line-height:1.5;margin-top:12px;}
+.cupo-warning.show{display:block;}
+.cupo-warning.warn{background:rgba(212,43,43,.12);border:1px solid rgba(212,43,43,.35);color:#ff9090;}
+.cupo-warning.info{background:rgba(26,122,60,.1);border:1px solid rgba(26,122,60,.25);color:#5dd68c;}
+.submit-area{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;}
+.submit-note{font-size:12px;color:rgba(250,243,224,.38);max-width:280px;line-height:1.5;}
+.submit-btn{background:var(--rojo);color:white;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:3px;text-transform:uppercase;padding:17px 46px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.submit-btn::before{content:'';position:absolute;inset:0;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.submit-btn:hover::before{transform:scaleX(1);}
+.submit-btn:hover{transform:translateY(-2px);}
+.submit-btn span{position:relative;z-index:1;}
+.success-msg{display:none;background:rgba(26,122,60,.18);border:1px solid var(--verde);color:var(--crema);padding:28px;text-align:center;margin-top:18px;}
+.success-msg.show{display:block;animation:fadeUp .4s ease;}
+.success-msg h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--amarillo);margin-bottom:8px;}
+/* FOOTER */
+.footer{background:var(--oscuro);border-top:1px solid rgba(255,255,255,.05);padding:44px 20px;text-align:center;}
+.footer-orgs{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:22px;flex-wrap:wrap;}
+.footer-org{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,243,224,.35);border:1px solid rgba(255,255,255,.08);padding:8px 16px;}
+.footer-txt{font-size:12px;color:rgba(250,243,224,.28);line-height:1.7;}
+.footer-txt a{color:var(--amarillo);text-decoration:none;}
+/* LOGIN */
+.admin-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#06100a 0%,#0e1a0c 100%);position:relative;overflow:hidden;}
+.admin-login::before{content:'';position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(0deg,var(--verde) 0,var(--verde) 1px,transparent 0,transparent 40px),repeating-linear-gradient(90deg,var(--verde) 0,var(--verde) 1px,transparent 0,transparent 40px);}
+.login-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:50px 44px;width:100%;max-width:420px;text-align:center;position:relative;z-index:1;backdrop-filter:blur(10px);}
+.login-icon{font-size:40px;margin-bottom:20px;}
+.login-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:6px;}
+.login-sub{font-size:13px;color:rgba(250,243,224,.45);margin-bottom:32px;letter-spacing:1px;}
+.pin-row{display:flex;justify-content:center;gap:12px;margin-bottom:28px;}
+.pin-input{width:56px;height:64px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);color:var(--crema);font-family:'Playfair Display',serif;font-size:28px;font-weight:700;text-align:center;outline:none;transition:all .2s;-webkit-text-security:disc;}
+.pin-input:focus{border-color:var(--amarillo);background:rgba(245,197,24,.08);}
+.login-err{font-size:13px;color:var(--rojo);min-height:20px;margin-bottom:12px;}
+.login-submit{width:100%;background:var(--amarillo);color:var(--oscuro);border:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:3px;text-transform:uppercase;padding:16px;cursor:pointer;transition:all .25s;}
+.login-submit:hover{background:var(--rojo);color:white;}
+.back-link{display:inline-block;margin-top:20px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,243,224,.35);cursor:pointer;transition:color .2s;}
+.back-link:hover{color:var(--crema);}
+/* ADMIN */
+.admin-panel{background:#0a130a;min-height:100vh;padding-top:5px;}
+.admin-topbar{background:rgba(10,19,10,.97);border-bottom:1px solid rgba(255,255,255,.07);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:5px;z-index:50;}
+.admin-topbar-left{display:flex;align-items:center;gap:16px;}
+.admin-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:15px;letter-spacing:3px;text-transform:uppercase;color:var(--amarillo);}
+.admin-badge{background:var(--verde);color:white;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;}
+.admin-topbar-right{display:flex;align-items:center;gap:12px;}
+.admin-exit{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:transparent;border:1px solid rgba(255,255,255,.15);color:rgba(250,243,224,.5);padding:7px 14px;cursor:pointer;transition:all .2s;}
+.admin-exit:hover{border-color:var(--rojo);color:var(--rojo);}
+.export-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--verde);border:none;color:white;padding:8px 18px;cursor:pointer;transition:all .2s;}
+.export-btn:hover{background:#15612e;}
+.admin-tabs{display:flex;background:rgba(0,0,0,.25);border-bottom:1px solid rgba(255,255,255,.06);}
+.admin-tab{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 24px;cursor:pointer;background:transparent;border:none;color:rgba(250,243,224,.4);border-bottom:2px solid transparent;transition:all .2s;}
+.admin-tab:hover{color:var(--crema);}
+.admin-tab.active{color:var(--amarillo);border-bottom-color:var(--amarillo);background:rgba(245,197,24,.04);}
+.admin-tab-content{display:none;}.admin-tab-content.active{display:block;}
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px;margin:2px 0;}
+.stat-tile{background:rgba(255,255,255,.04);padding:18px 20px;border-bottom:3px solid;transition:background .2s;}
+.stat-tile:hover{background:rgba(255,255,255,.07);}
+.stat-tile:nth-child(1){border-color:var(--amarillo)}.stat-tile:nth-child(2){border-color:var(--pasto)}.stat-tile:nth-child(3){border-color:var(--cali)}.stat-tile:nth-child(4){border-color:var(--medellin)}.stat-tile:nth-child(5){border-color:var(--rojo)}.stat-tile:nth-child(6){border-color:var(--verde)}
+.st-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;line-height:1;}
+.stat-tile:nth-child(1) .st-num{color:var(--amarillo)}.stat-tile:nth-child(2) .st-num{color:var(--pasto)}.stat-tile:nth-child(3) .st-num{color:var(--cali)}.stat-tile:nth-child(4) .st-num{color:var(--medellin)}.stat-tile:nth-child(5) .st-num{color:var(--rojo)}.stat-tile:nth-child(6) .st-num{color:var(--verde)}
+.st-lbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.45;margin-top:4px;}
+.filter-bar{padding:14px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.06);}
+.filter-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,243,224,.4);}
+.f-btn{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(250,243,224,.55);padding:6px 14px;cursor:pointer;transition:all .2s;}
+.f-btn:hover{border-color:rgba(255,255,255,.3);color:var(--crema);}
+.f-btn.active{background:var(--amarillo);border-color:var(--amarillo);color:var(--oscuro);}
+.f-btn.fp{border-color:var(--pasto);color:var(--pasto)}.f-btn.fp.active{background:var(--pasto);color:white;}
+.f-btn.fc{border-color:var(--cali);color:var(--cali)}.f-btn.fc.active{background:var(--cali);color:white;}
+.f-btn.fm{border-color:var(--medellin);color:var(--medellin)}.f-btn.fm.active{background:var(--medellin);color:var(--oscuro);}
+.f-search{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--crema);padding:7px 14px;font-family:'Barlow',sans-serif;font-size:13px;outline:none;min-width:200px;transition:border-color .2s;margin-left:auto;}
+.f-search:focus{border-color:var(--amarillo);}.f-search::placeholder{color:rgba(250,243,224,.3);}
+.table-wrap{overflow-x:auto;padding:0 0 40px;}
+.reg-table{width:100%;border-collapse:collapse;min-width:900px;}
+.reg-table th{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(250,243,224,.4);padding:12px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);white-space:nowrap;}
+.reg-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px;color:rgba(250,243,224,.78);vertical-align:middle;}
+.reg-table tr:hover td{background:rgba(255,255,255,.03);}
+.sede-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;display:inline-block;margin:2px 1px;}
+.tag-pasto{background:rgba(232,113,26,.18);color:var(--pasto);border:1px solid rgba(232,113,26,.3);}
+.tag-cali{background:rgba(26,122,60,.18);color:#3dd68c;border:1px solid rgba(26,122,60,.3);}
+.tag-medellin{background:rgba(245,197,24,.18);color:var(--medellin);border:1px solid rgba(245,197,24,.3);}
+.tag-todo{background:rgba(212,43,43,.18);color:#ff7070;border:1px solid rgba(212,43,43,.3);}
+.status-badge{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;}
+.st-pending{background:rgba(245,197,24,.15);color:var(--amarillo);}
+.st-confirmed{background:rgba(26,122,60,.2);color:#3dd68c;}
+.st-rejected{background:rgba(212,43,43,.15);color:#ff7070;}
+.action-btn{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;cursor:pointer;border:1px solid;background:transparent;margin:0 2px;transition:all .2s;}
+.btn-confirm{border-color:rgba(26,122,60,.4);color:#3dd68c;}.btn-confirm:hover{background:rgba(26,122,60,.2);}
+.btn-reject{border-color:rgba(212,43,43,.4);color:#ff7070;}.btn-reject:hover{background:rgba(212,43,43,.2);}
+.btn-detail{border-color:rgba(255,255,255,.15);color:rgba(250,243,224,.5);}.btn-detail:hover{border-color:rgba(255,255,255,.4);color:var(--crema);}
+.empty-state{text-align:center;padding:60px 20px;color:rgba(250,243,224,.3);}
+.empty-state h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;}
+/* CUPOS POR PAIS */
+.cupos-panel{padding:28px 24px;}
+.cupos-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px;}
+.cupos-top-left h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--amarillo);margin-bottom:6px;}
+.cupos-top-left p{font-size:13px;color:rgba(250,243,224,.45);max-width:500px;}
+.save-cupos-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--verde);border:none;color:white;padding:11px 22px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.save-cupos-btn:hover{background:#15612e;}
+.add-pais-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);padding:20px;margin-bottom:24px;}
+.add-pais-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(250,243,224,.4);margin-bottom:14px;}
+.add-pais-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
+.add-fg{display:flex;flex-direction:column;gap:5px;}
+.add-lbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,243,224,.4);}
+.add-pais-row select{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--crema);padding:10px 14px;font-family:'Barlow',sans-serif;font-size:13px;outline:none;appearance:none;min-width:180px;}
+.add-pais-row input[type=number]{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--crema);padding:10px 10px;font-family:'Barlow',sans-serif;font-size:13px;text-align:center;outline:none;width:80px;}
+.add-pais-row select:focus,.add-pais-row input:focus{border-color:var(--amarillo);}
+.add-pais-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--amarillo);border:none;color:var(--oscuro);padding:11px 20px;cursor:pointer;transition:all .2s;}
+.add-pais-btn:hover{background:var(--verde);color:white;}
+.cupos-tbl-wrap{overflow-x:auto;}
+.cupos-tbl{width:100%;border-collapse:collapse;min-width:700px;}
+.cupos-tbl th{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(250,243,224,.4);padding:10px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);}
+.cupos-tbl th.c{text-align:center;}
+.cupos-tbl td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle;}
+.cupos-tbl tr:hover td{background:rgba(255,255,255,.03);}
+.cnum{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--crema);padding:6px 8px;font-size:13px;text-align:center;width:70px;outline:none;font-family:'Barlow',sans-serif;}
+.cnum:focus{border-color:var(--amarillo);}
+.bar-wrap{display:flex;align-items:center;gap:8px;}
+.cbar{height:6px;background:rgba(255,255,255,.1);flex:1;min-width:60px;overflow:hidden;}
+.cbar-fill{height:100%;transition:width .4s;}
+.cpct{font-size:11px;white-space:nowrap;min-width:40px;text-align:right;}
+.del-btn{background:transparent;border:1px solid rgba(212,43,43,.3);color:rgba(212,43,43,.6);cursor:pointer;width:28px;height:28px;font-size:16px;transition:all .2s;display:flex;align-items:center;justify-content:center;line-height:1;}
+.del-btn:hover{background:rgba(212,43,43,.2);color:var(--rojo);}
+.save-toast{display:none;background:rgba(26,122,60,.18);border:1px solid var(--verde);color:#5dd68c;padding:10px 16px;font-size:13px;margin-top:14px;text-align:center;}
+.save-toast.show{display:block;animation:fadeUp .3s ease;}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:#0e1a0c;border:1px solid rgba(255,255,255,.12);max-width:680px;width:100%;max-height:90vh;overflow-y:auto;padding:36px;position:relative;}
+.modal-close{position:absolute;top:16px;right:16px;background:transparent;border:1px solid rgba(255,255,255,.15);color:rgba(250,243,224,.5);font-size:16px;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.modal-close:hover{border-color:var(--rojo);color:var(--rojo);}
+.modal-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:4px;}
+.modal-org{font-size:14px;color:rgba(250,243,224,.5);margin-bottom:20px;}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.modal-field label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(250,243,224,.4);margin-bottom:4px;}
+.modal-field p{font-size:13px;color:var(--crema);}
+.modal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.modal-section{margin-bottom:16px;}
+.modal-section h4{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--amarillo);margin-bottom:8px;}
+.modal-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:11px;padding:3px 10px;color:rgba(250,243,224,.65);}
+.modal-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr;gap:36px;}
+  .fgrid{grid-template-columns:1fr;}
+  .reg-form{padding:24px 18px;}
+  .submit-area{flex-direction:column;}
+  .submit-btn{width:100%;}
+  .ghost7{display:none;}
+  .modal-grid{grid-template-columns:1fr;}
+  .pin-input{width:46px;height:56px;font-size:22px;}
+}
+</style>
+</head>
+<body>
+<div class="stripe"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div><div class="s5"></div></div>
+
+<nav class="topnav" id="topnav">
+  <div class="nav-logo">&#10022; VII Congreso CVC &middot; 2026</div>
+  <div class="nav-right">
+    <div class="nav-count" id="nav-count" style="display:none"></div>
+    <button class="nav-btn" onclick="showView('login')">Panel Admin &#9881;</button>
+  </div>
+</nav>
+
+<!-- LANDING -->
+<div class="view active" id="view-landing">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+    <div class="ghost7">7</div>
+    <div class="hero-inner">
+      <div class="badge">Colombia &middot; Abril 2026 &middot; 20+ Pa&iacute;ses</div>
+      <h1 class="hero-title"><span class="c-rojo">Culturas</span><br><span class="c-am">Vivas</span><br>Comunitarias</h1>
+      <p class="hero-sup">S&eacute;ptimo Congreso Latinoamericano y Caribe&ntilde;o</p>
+      <p class="hero-slogan">"Todas las Voces"</p>
+      <div class="sedes-row">
+        <div class="sede-pill"><div class="sp-city pasto">Pasto</div><div class="sp-date">17&ndash;19 Abril &middot; Nari&ntilde;o</div><div class="sp-cupo" id="cupo-pasto">150 cupos</div></div>
+        <div class="sede-pill"><div class="sp-city cali">Cali</div><div class="sp-date">20&ndash;22 Abril &middot; Valle del Cauca</div><div class="sp-cupo" id="cupo-cali">+100 disponibles</div></div>
+        <div class="sede-pill"><div class="sp-city medellin">Medell&iacute;n</div><div class="sp-date">23&ndash;26 Abril &middot; Antioquia</div><div class="sp-cupo" id="cupo-medellin">+200 disponibles</div></div>
+      </div>
+      <button class="hero-cta" onclick="document.getElementById('inscripcion').scrollIntoView({behavior:'smooth'})"><span>&#10022; Insc&iacute;bete ahora</span></button>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="sec-label">Sobre el Congreso</div>
+          <h2 class="about-h">Un encuentro que mueve continentes</h2>
+          <p class="about-p">El S&eacute;ptimo Congreso Latinoamericano y Caribe&ntilde;o de las Culturas Vivas Comunitarias es la continuaci&oacute;n de un movimiento vivo que lleva m&aacute;s de 20 a&ntilde;os tejiendo comunidades desde el arte, la cultura popular y los saberes ancestrales.<br><br>Colombia recibe esta celebraci&oacute;n con todo el coraz&oacute;n. Tres ciudades, diez d&iacute;as, 15 c&iacute;rculos de la palabra, ferias de saberes, seminarios y rituales. Una gran asamblea de humanidades sentipensantes.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-n">+20</div><div class="stat-l">Pa&iacute;ses participantes</div></div>
+          <div class="stat-box"><div class="stat-n">450</div><div class="stat-l">Participantes totales</div></div>
+          <div class="stat-box"><div class="stat-n">15</div><div class="stat-l">C&iacute;rculos de la Palabra</div></div>
+          <div class="stat-box"><div class="stat-n">10</div><div class="stat-l">D&iacute;as de encuentro</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-sec" id="inscripcion">
+    <div class="container">
+      <div class="form-hd">
+        <div class="sec-label" style="justify-content:center;color:var(--amarillo);">Inscripci&oacute;n</div>
+        <h2>Trae tu taburete<br>a la gran asamblea</h2>
+        <p>Reg&iacute;strate, cu&eacute;ntanos qui&eacute;n eres, tu proceso y qu&eacute; necesitas para participar plenamente.</p>
+      </div>
+      <form class="reg-form" id="regForm" onsubmit="submitReg(event)">
+        <div class="fsec-title">&#10022; Datos personales</div>
+        <div class="fgrid">
+          <div class="fg"><label>Nombre completo *</label><input id="f-nombre" type="text" placeholder="Nombre y apellido" required></div>
+          <div class="fg"><label>Correo electr&oacute;nico *</label><input id="f-email" type="email" placeholder="correo@ejemplo.com" required></div>
+          <div class="fg"><label>Tel&eacute;fono / WhatsApp</label><input id="f-tel" type="tel" placeholder="+57 300 000 0000"></div>
+          <div class="fg">
+            <label>Pa&iacute;s de origen *</label>
+            <select id="f-pais" required onchange="onPaisChange()">
+              <option value="">Selecciona tu pa&iacute;s</option>
+              <optgroup label="Am&eacute;rica del Sur"><option>Argentina</option><option>Bolivia</option><option>Brasil</option><option>Chile</option><option>Colombia</option><option>Ecuador</option><option>Paraguay</option><option>Per&uacute;</option><option>Uruguay</option><option>Venezuela</option></optgroup>
+              <optgroup label="Centroam&eacute;rica y Caribe"><option>Costa Rica</option><option>Cuba</option><option>El Salvador</option><option>Guatemala</option><option>Honduras</option><option>M&eacute;xico</option><option>Nicaragua</option><option>Panam&aacute;</option><option>Puerto Rico</option><option>Rep&uacute;blica Dominicana</option></optgroup>
+              <optgroup label="Otros"><option>Espa&ntilde;a</option><option>Portugal</option><option>Otro</option></optgroup>
+            </select>
+          </div>
+          <div class="fg"><label>Ciudad / Regi&oacute;n</label><input id="f-ciudad" type="text" placeholder="&iquest;De d&oacute;nde vienes?"></div>
+          <div class="fg"><label>Identidad de g&eacute;nero</label><select id="f-genero"><option value="">Prefiero no decir</option><option>Mujer</option><option>Hombre</option><option>No binario/a</option><option>Otro</option></select></div>
+        </div>
+        <div class="fdivider"></div>
+        <div class="fsec-title">&#10022; Tu organizaci&oacute;n y proceso CVC</div>
+        <div class="fgrid">
+          <div class="fg"><label>Organizaci&oacute;n / colectivo *</label><input id="f-org" type="text" placeholder="Nombre de tu organizaci&oacute;n" required></div>
+          <div class="fg"><label>&iquest;Cu&aacute;ntos a&ntilde;os lleva tu proceso CVC? *</label><select id="f-anos" required><option value="">Selecciona</option><option>Menos de 1 a&ntilde;o</option><option>1 - 3 a&ntilde;os</option><option>4 - 7 a&ntilde;os</option><option>8 - 12 a&ntilde;os</option><option>13 - 20 a&ntilde;os</option><option>M&aacute;s de 20 a&ntilde;os</option></select></div>
+          <div class="fg"><label>Pertenencia &eacute;tnica</label><select id="f-etnia"><option value="">Ninguna / No aplica</option><option>Pueblo originario / ind&iacute;gena</option><option>Afrodescendiente</option><option>Raizal</option><option>Palenquero/a</option><option>Rom / Gitano</option><option>Mestizo/a</option><option>Otro</option></select></div>
+          <div class="fg"><label>Rol en el congreso *</label><select id="f-rol" required><option value="">C&oacute;mo participas</option><option>Ponente de experiencia significativa</option><option>Artista / Performer</option><option>Gestor/a cultural comunitario/a</option><option>Mediador/a cultural</option><option>Formador/a / Educador/a popular</option><option>Investigador/a</option><option>Delegado/a de gobierno</option><option>Participante general</option></select></div>
+          <div class="fg full"><label>Describe tu proceso o experiencia comunitaria</label><textarea id="f-desc" placeholder="&iquest;Qu&eacute; hace tu organizaci&oacute;n? &iquest;En qu&eacute; contexto trabajan?"></textarea></div>
+        </div>
+        <div class="fdivider"></div>
+        <div class="fsec-title">&#10022; Log&iacute;stica y aporte</div>
+        <div class="fgrid">
+          <div class="fg"><label>&iquest;Vas a pagar aporte? *</label><select id="f-aporte" required><option value="">Selecciona</option><option>S&iacute;, puedo pagar el aporte completo</option><option>S&iacute;, puedo pagar un aporte parcial</option><option>Necesito apoyo / beca</option><option>Mi organizaci&oacute;n cubre los costos</option><option>Gobierno / instituci&oacute;n cubre costos</option></select></div>
+          <div class="fg"><label>&iquest;Perteneces a alg&uacute;n comit&eacute;?</label><select id="f-comite"><option value="No">No</option><option>S&iacute; &ndash; Comit&eacute; Nari&ntilde;o / Pasto</option><option>S&iacute; &ndash; Comit&eacute; Valle / Cali</option><option>S&iacute; &ndash; Comit&eacute; Antioquia / Medell&iacute;n</option><option>S&iacute; &ndash; Comit&eacute; Nacional</option><option>S&iacute; &ndash; Comit&eacute; Internacional</option></select></div>
+        </div>
+        <div class="fdivider"></div>
+        <div class="fsec-title">&#10022; Sede(s) a las que asistes</div>
+        <div class="sede-radio-grid" id="sedeRadio">
+          <div class="sr-item" data-sede="Pasto" onclick="selectSede(this,'on-pasto')"><div class="sr-dot" style="border-color:var(--pasto)"></div><div class="sr-inner"><span class="sr-name" style="color:var(--pasto)">Pasto</span><span class="sr-dates">17&ndash;19 Abr &middot; Nari&ntilde;o</span><span class="sr-country-info" id="sri-Pasto"></span></div></div>
+          <div class="sr-item" data-sede="Cali" onclick="selectSede(this,'on-cali')"><div class="sr-dot" style="border-color:var(--cali)"></div><div class="sr-inner"><span class="sr-name" style="color:var(--cali)">Cali</span><span class="sr-dates">20&ndash;22 Abr &middot; Valle del Cauca</span><span class="sr-country-info" id="sri-Cali"></span></div></div>
+          <div class="sr-item" data-sede="Medell&iacute;n" onclick="selectSede(this,'on-medellin')"><div class="sr-dot" style="border-color:var(--medellin)"></div><div class="sr-inner"><span class="sr-name" style="color:var(--medellin)">Medell&iacute;n</span><span class="sr-dates">23&ndash;26 Abr &middot; Antioquia</span><span class="sr-country-info" id="sri-Medell&iacute;n"></span></div></div>
+          <div class="sr-item" data-sede="Todo el recorrido" onclick="selectSede(this,'on-todo')"><div class="sr-dot" style="border-color:var(--rojo)"></div><div class="sr-inner"><span class="sr-name" style="color:var(--rojo)">Recorrido completo</span><span class="sr-dates">Pasto &rarr; Cali &rarr; Medell&iacute;n</span></div></div>
+        </div>
+        <input type="hidden" id="f-sede">
+        <div class="cupo-warning" id="cupoWarning"></div>
+        <div class="fdivider"></div>
+        <div class="fsec-title">&#10022; C&iacute;rculos de la Palabra &ndash; tus intereses</div>
+        <div class="check-grid">
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Arte para la transformaci&oacute;n social</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Comunicaci&oacute;n libre y compartida</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Memoria y patrimonio</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Ciencia y tecnolog&iacute;a comunitaria</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Letras y palabras</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Actos festivos comunitarios</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Mediaci&oacute;n cultural</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Educaci&oacute;n popular &middot; Universidad</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">G&eacute;neros y feminismos</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Salud y buen vivir</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Otras econom&iacute;as &middot; Cooperaci&oacute;n</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Pueblos originarios y &eacute;tnicos</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Ni&ntilde;eces, adolescencias y juventudes</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Derechos humanos &middot; Justicia Cultural</div></div>
+          <div class="chk-item" onclick="toggleChk(this)"><div class="chk-box"></div><div class="chk-txt">Gobernanza y pol&iacute;ticas p&uacute;blicas</div></div>
+        </div>
+        <div class="fdivider"></div>
+        <div class="fsec-title">&#10022; Necesidades log&iacute;sticas</div>
+        <div class="need-grid">
+          <div class="nd-item" onclick="toggleNd(this)"><div class="nd-box"></div><div class="nd-txt">Alojamiento</div></div>
+          <div class="nd-item" onclick="toggleNd(this)"><div class="nd-box"></div><div class="nd-txt">Apoyo de transporte</div></div>
+          <div class="nd-item" onclick="toggleNd(this)"><div class="nd-box"></div><div class="nd-txt">Alimentaci&oacute;n especial</div></div>
+          <div class="nd-item" onclick="toggleNd(this)"><div class="nd-box"></div><div class="nd-txt">Accesibilidad / movilidad reducida</div></div>
+          <div class="nd-item" onclick="toggleNd(this)"><div class="nd-box"></div><div class="nd-txt">Int&eacute;rprete / traducci&oacute;n</div></div>
+          <div class="nd-item" onclick="toggleNd(this)"><div class="nd-box"></div><div class="nd-txt">Cuidado de ni&ntilde;es</div></div>
+          <div class="nd-item" onclick="toggleNd(this)"><div class="nd-box"></div><div class="nd-txt">Visa / carta de invitaci&oacute;n</div></div>
+          <div class="nd-item" onclick="toggleNd(this)"><div class="nd-box"></div><div class="nd-txt">Apoyo para ponencia</div></div>
+          <div class="nd-item" onclick="toggleNd(this)"><div class="nd-box"></div><div class="nd-txt">Beca / subsidio</div></div>
+        </div>
+        <div class="fdivider"></div>
+        <div class="fg"><label>Comentarios adicionales</label><textarea id="f-notas" placeholder="&iquest;Algo m&aacute;s que quieras contarnos?"></textarea></div>
+        <div class="submit-area">
+          <p class="submit-note">Al inscribirte confirmas tu inter&eacute;s. El equipo organizador se pondr&aacute; en contacto pronto.</p>
+          <button type="submit" class="submit-btn"><span>Inscribirme al Congreso &rarr;</span></button>
+        </div>
+        <div class="success-msg" id="successMsg">
+          <h3>&iexcl;Bienvenido/a al movimiento! &#127807;</h3>
+          <p>Tu inscripci&oacute;n fue registrada. El equipo del VII Congreso se pondr&aacute; en contacto pronto.<br><strong>&iexcl;Hasta Pasto, Cali y Medell&iacute;n!</strong></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-orgs">
+        <div class="footer-org">Plataforma Puente &middot; CVC</div>
+        <div class="footer-org">Red Colombiana de Teatro en Comunidad</div>
+        <div class="footer-org">Cultura Viva Comunitaria</div>
+      </div>
+      <p class="footer-txt">VII Congreso Latinoamericano y Caribe&ntilde;o de las Culturas Vivas Comunitarias &middot; Colombia 2026<br><a href="mailto:plataformapuente@gmail.com">plataformapuente@gmail.com</a></p>
+    </div>
+  </footer>
+  <div class="stripe" style="position:relative;top:auto;"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div><div class="s5"></div></div>
+</div>
+
+<!-- LOGIN -->
+<div class="view" id="view-login">
+  <div class="admin-login">
+    <div class="login-box">
+      <div class="login-icon">&#128272;</div>
+      <h2 class="login-title">Panel Organizador</h2>
+      <p class="login-sub">VII CONGRESO CVC &middot; 2026</p>
+      <div class="pin-row">
+        <input class="pin-input" type="password" maxlength="1" inputmode="numeric" id="pin1" onInput="pinMove(this,null,'pin2')">
+        <input class="pin-input" type="password" maxlength="1" inputmode="numeric" id="pin2" onInput="pinMove(this,'pin1','pin3')">
+        <input class="pin-input" type="password" maxlength="1" inputmode="numeric" id="pin3" onInput="pinMove(this,'pin2','pin4')">
+        <input class="pin-input" type="password" maxlength="1" inputmode="numeric" id="pin4" onInput="pinMove(this,'pin3',null)" onKeyup="if(event.key==='Enter')checkPin()">
+      </div>
+      <div class="login-err" id="loginErr"></div>
+      <button class="login-submit" onclick="checkPin()">Acceder &rarr;</button>
+      <div class="back-link" onclick="showView('landing')">&larr; Volver al sitio</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="view" id="view-admin">
+  <div class="admin-panel">
+    <div class="admin-topbar">
+      <div class="admin-topbar-left">
+        <span class="admin-logo">&#10022; Panel Organizador</span>
+        <span class="admin-badge">VII Congreso CVC</span>
+      </div>
+      <div class="admin-topbar-right">
+        <button class="export-btn" onclick="exportCSV()">&#11015; Exportar CSV</button>
+        <button class="admin-exit" onclick="showView('landing')">&larr; Salir</button>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-tile"><div class="st-num" id="st-total">0</div><div class="st-lbl">Total inscritos</div></div>
+      <div class="stat-tile"><div class="st-num" id="st-pasto">0</div><div class="st-lbl">Pasto</div></div>
+      <div class="stat-tile"><div class="st-num" id="st-cali">0</div><div class="st-lbl">Cali</div></div>
+      <div class="stat-tile"><div class="st-num" id="st-medellin">0</div><div class="st-lbl">Medell&iacute;n</div></div>
+      <div class="stat-tile"><div class="st-num" id="st-confirmed">0</div><div class="st-lbl">Confirmados</div></div>
+      <div class="stat-tile"><div class="st-num" id="st-pending">0</div><div class="st-lbl">Pendientes</div></div>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('inscritos',this)">&#128203; Inscritos</button>
+      <button class="admin-tab" onclick="switchTab('cupos',this)">&#127758; Cupos por Pa&iacute;s</button>
+    </div>
+    <!-- TAB INSCRITOS -->
+    <div class="admin-tab-content active" id="tab-inscritos">
+      <div class="filter-bar">
+        <span class="filter-label">Filtrar:</span>
+        <button class="f-btn active" onclick="setFilter('todos',this)">Todos</button>
+        <button class="f-btn fp" onclick="setFilter('Pasto',this)">Pasto</button>
+        <button class="f-btn fc" onclick="setFilter('Cali',this)">Cali</button>
+        <button class="f-btn fm" onclick="setFilter('Medell&iacute;n',this)">Medell&iacute;n</button>
+        <button class="f-btn" onclick="setFilter('Todo el recorrido',this)">Recorrido completo</button>
+        <button class="f-btn" onclick="setFilter('confirmed',this)" style="border-color:rgba(26,122,60,.4);color:#3dd68c;">&#10003; Confirmados</button>
+        <button class="f-btn" onclick="setFilter('pending',this)" style="border-color:rgba(245,197,24,.4);color:var(--amarillo);">&#8711; Pendientes</button>
+        <input class="f-search" type="text" id="searchInput" placeholder="Buscar nombre, pa&iacute;s, organizaci&oacute;n..." oninput="renderTable()">
+      </div>
+      <div class="table-wrap">
+        <table class="reg-table">
+          <thead><tr><th>#</th><th>Nombre</th><th>Pa&iacute;s</th><th>Organizaci&oacute;n</th><th>A&ntilde;os CVC</th><th>Sede(s)</th><th>Rol</th><th>Aporte</th><th>Comit&eacute;</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="regTableBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display:none"><h3>Sin inscripciones a&uacute;n</h3><p>Cuando alguien se inscriba aparecer&aacute; aqu&iacute;.</p></div>
+      </div>
+    </div>
+    <!-- TAB CUPOS -->
+    <div class="admin-tab-content" id="tab-cupos">
+      <div class="cupos-panel">
+        <div class="cupos-top">
+          <div class="cupos-top-left">
+            <h3>&#9881; Cupos por pa&iacute;s y sede</h3>
+            <p>Define cu&aacute;ntos participantes puede confirmar cada pa&iacute;s en cada sede. Solo los <strong>confirmados</strong> ocupan cupo. Si un pa&iacute;s no tiene cupo configurado, puede inscribirse libremente.</p>
+          </div>
+          <button class="save-cupos-btn" onclick="saveCuposPais()">&#128190; Guardar cambios</button>
+        </div>
+        <div class="add-pais-box">
+          <div class="add-pais-title">+ Agregar pa&iacute;s con cupos</div>
+          <div class="add-pais-row">
+            <div class="add-fg"><span class="add-lbl">Pa&iacute;s</span>
+              <select id="nuevo-pais">
+                <option value="">Selecciona...</option>
+                <optgroup label="Am&eacute;rica del Sur"><option>Argentina</option><option>Bolivia</option><option>Brasil</option><option>Chile</option><option>Colombia</option><option>Ecuador</option><option>Paraguay</option><option>Per&uacute;</option><option>Uruguay</option><option>Venezuela</option></optgroup>
+                <optgroup label="Centroam&eacute;rica y Caribe"><option>Costa Rica</option><option>Cuba</option><option>El Salvador</option><option>Guatemala</option><option>Honduras</option><option>M&eacute;xico</option><option>Nicaragua</option><option>Panam&aacute;</option><option>Puerto Rico</option><option>Rep&uacute;blica Dominicana</option></optgroup>
+                <optgroup label="Otros"><option>Espa&ntilde;a</option><option>Portugal</option><option>Otro</option></optgroup>
+              </select>
+            </div>
+            <div class="add-fg"><span class="add-lbl">Cupo Pasto</span><input type="number" id="np-pasto" min="0" value="5"></div>
+            <div class="add-fg"><span class="add-lbl">Cupo Cali</span><input type="number" id="np-cali" min="0" value="5"></div>
+            <div class="add-fg"><span class="add-lbl">Cupo Medell&iacute;n</span><input type="number" id="np-medellin" min="0" value="10"></div>
+            <button class="add-pais-btn" onclick="addPaisCupo()">+ Agregar</button>
+          </div>
+        </div>
+        <div class="cupos-tbl-wrap">
+          <table class="cupos-tbl">
+            <thead><tr>
+              <th>Pa&iacute;s</th>
+              <th class="c">Cupo<br>Pasto</th><th class="c">Usados</th><th>Disponibilidad Pasto</th>
+              <th class="c">Cupo<br>Cali</th><th class="c">Usados</th><th>Disponibilidad Cali</th>
+              <th class="c">Cupo<br>Medell&iacute;n</th><th class="c">Usados</th><th>Disponibilidad Medell&iacute;n</th>
+              <th></th>
+            </tr></thead>
+            <tbody id="cuposTableBody"></tbody>
+          </table>
+        </div>
+        <div class="save-toast" id="saveToast">&#10003; Cupos guardados correctamente</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal"><button class="modal-close" onclick="closeModal()">&#10005;</button><div id="modalBody"></div></div>
+</div>
+
+<script>
+const STORE_KEY  = 'cvc7_v4_regs';
+const CUPOS_KEY  = 'cvc7_v4_cupos';
+const CAP_SEDE   = {Pasto:150, Cali:250, 'Medell\u00edn':450};
+let registros    = [];
+let cuposPais    = {};
+let curFilter    = 'todos';
+let selectedSede = null;
+
+async function loadData(){
+  try{const r=await window.storage.get(STORE_KEY);if(r&&r.value)registros=JSON.parse(r.value);}catch(e){registros=[];}
+  try{const r=await window.storage.get(CUPOS_KEY);if(r&&r.value)cuposPais=JSON.parse(r.value);}catch(e){cuposPais={};}
+  updateNav();
+}
+async function saveData(){try{await window.storage.set(STORE_KEY,JSON.stringify(registros));}catch(e){}}
+async function saveCuposData(){try{await window.storage.set(CUPOS_KEY,JSON.stringify(cuposPais));}catch(e){}}
+
+function showView(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.getElementById('topnav').style.display=v==='admin'?'none':'flex';
+  if(v==='admin'){updateStats();renderTable();renderCuposTable();}
+  window.scrollTo(0,0);
+}
+function switchTab(t,btn){
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+t).classList.add('active');
+  if(t==='cupos')renderCuposTable();
+}
+function updateNav(){
+  const el=document.getElementById('nav-count');
+  if(registros.length>0){el.style.display='block';el.textContent=registros.length+' inscrito'+(registros.length!==1?'s':'');}
+  else el.style.display='none';
+}
+
+// PIN
+function pinMove(el,p,n){if(el.value&&n)document.getElementById(n).focus();if(!el.value&&p)document.getElementById(p).focus();}
+function checkPin(){
+  const pin=['pin1','pin2','pin3','pin4'].map(id=>document.getElementById(id).value).join('');
+  if(pin==='2026'){document.getElementById('loginErr').textContent='';['pin1','pin2','pin3','pin4'].forEach(id=>document.getElementById(id).value='');showView('admin');}
+  else{document.getElementById('loginErr').textContent='C\u00f3digo incorrecto.';['pin1','pin2','pin3','pin4'].forEach(id=>document.getElementById(id).value='');document.getElementById('pin1').focus();}
+}
+
+// CUPO HELPERS
+function confirmedBySede(sede){return registros.filter(r=>r.estado==='confirmed'&&(r.sede===sede||r.sede==='Todo el recorrido')).length;}
+function confirmedByPaisSede(pais,sede){return registros.filter(r=>r.estado==='confirmed'&&r.pais===pais&&(r.sede===sede||r.sede==='Todo el recorrido')).length;}
+function paisHasCupo(pais,sede){
+  if(!pais||!sede)return true;
+  if(sede==='Todo el recorrido'){return ['Pasto','Cali','Medell\u00edn'].every(s=>paisHasCupo(pais,s));}
+  if(!cuposPais[pais]||!cuposPais[pais][sede])return true;
+  return confirmedByPaisSede(pais,sede)<cuposPais[pais][sede];
+}
+
+// FORM
+function toggleChk(el){el.classList.toggle('on');}
+function toggleNd(el){el.classList.toggle('on');}
+
+function onPaisChange(){
+  updateCountrySedeLabels();
+  if(selectedSede)validateCupoForm();
+}
+
+function updateCountrySedeLabels(){
+  const pais=document.getElementById('f-pais').value;
+  ['Pasto','Cali','Medell\u00edn'].forEach(sede=>{
+    const el=document.getElementById('sri-'+sede);
+    if(!el)return;
+    if(!pais||!cuposPais[pais]||!cuposPais[pais][sede]){el.textContent='';el.className='sr-country-info';return;}
+    const usado=confirmedByPaisSede(pais,sede);
+    const total=cuposPais[pais][sede];
+    const libre=Math.max(0,total-usado);
+    if(libre===0){el.textContent='\u2715 Cupo agotado para '+pais;el.className='sr-country-info sri-warn';}
+    else{el.textContent=libre+' cupo'+(libre!==1?'s':'')+' disp. para '+pais;el.className='sr-country-info sri-ok';}
+  });
+}
+
+function selectSede(el,cls){
+  document.querySelectorAll('.sr-item').forEach(i=>{i.className='sr-item';});
+  el.classList.add(cls);
+  selectedSede=el.dataset.sede;
+  document.getElementById('f-sede').value=selectedSede;
+  validateCupoForm();
+}
+
+function validateCupoForm(){
+  const pais=document.getElementById('f-pais').value;
+  const sede=selectedSede;
+  const w=document.getElementById('cupoWarning');
+  if(!pais||!sede){w.className='cupo-warning';return;}
+  if(sede==='Todo el recorrido'){
+    const bloq=['Pasto','Cali','Medell\u00edn'].filter(s=>!paisHasCupo(pais,s));
+    if(bloq.length>0){w.textContent='\u26a0 No hay cupo para '+pais+' en: '+bloq.join(', ')+'. Elige otra sede.';w.className='cupo-warning show warn';return;}
+  } else if(!paisHasCupo(pais,sede)){
+    const usado=cuposPais[pais]?.[sede]?confirmedByPaisSede(pais,sede):0;
+    const total=cuposPais[pais]?.[sede]||0;
+    w.textContent='\u26a0 El cupo para '+pais+' en '+sede+' est\u00e1 completo ('+usado+'/'+total+' confirmados). Elige otra sede o contacta al equipo.';
+    w.className='cupo-warning show warn';return;
+  }
+  // Show info if quota exists
+  if(sede!=='Todo el recorrido'&&cuposPais[pais]&&cuposPais[pais][sede]){
+    const usado=confirmedByPaisSede(pais,sede);
+    const total=cuposPais[pais][sede];
+    const libre=Math.max(0,total-usado);
+    w.textContent='\u2139 Cupo disponible para '+pais+' en '+sede+': '+libre+' de '+total;
+    w.className='cupo-warning show info';
+  } else {w.className='cupo-warning';}
+}
+
+async function submitReg(e){
+  e.preventDefault();
+  if(!selectedSede){alert('Por favor selecciona la(s) sede(s).');return;}
+  const pais=document.getElementById('f-pais').value;
+  if(selectedSede==='Todo el recorrido'){
+    const bloq=['Pasto','Cali','Medell\u00edn'].filter(s=>!paisHasCupo(pais,s));
+    if(bloq.length>0){alert('No hay cupo para '+pais+' en: '+bloq.join(', '));return;}
+  } else if(!paisHasCupo(pais,selectedSede)){
+    alert('El cupo para '+pais+' en '+selectedSede+' est\u00e1 completo.');return;
+  }
+  const intereses=[...document.querySelectorAll('#regForm .chk-item.on')].map(el=>el.querySelector('.chk-txt').textContent);
+  const necesidades=[...document.querySelectorAll('#regForm .nd-item.on')].map(el=>el.querySelector('.nd-txt').textContent);
+  const reg={
+    id:Date.now(),
+    fecha:new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'}),
+    nombre:document.getElementById('f-nombre').value.trim(),
+    email:document.getElementById('f-email').value.trim(),
+    tel:document.getElementById('f-tel').value.trim(),
+    pais,ciudad:document.getElementById('f-ciudad').value.trim(),
+    genero:document.getElementById('f-genero').value,
+    org:document.getElementById('f-org').value.trim(),
+    anos:document.getElementById('f-anos').value,
+    etnia:document.getElementById('f-etnia').value,
+    rol:document.getElementById('f-rol').value,
+    desc:document.getElementById('f-desc').value.trim(),
+    aporte:document.getElementById('f-aporte').value,
+    comite:document.getElementById('f-comite').value,
+    sede:selectedSede,intereses,necesidades,
+    notas:document.getElementById('f-notas').value.trim(),
+    estado:'pending'
+  };
+  registros.push(reg);
+  await saveData();updateNav();
+  const btn=document.querySelector('.submit-btn');
+  btn.innerHTML='<span>\u2713 Inscripci\u00f3n enviada</span>';btn.style.background='var(--verde)';btn.disabled=true;
+  document.getElementById('successMsg').classList.add('show');
+  document.getElementById('successMsg').scrollIntoView({behavior:'smooth',block:'center'});
+  e.target.reset();selectedSede=null;
+  document.querySelectorAll('.sr-item').forEach(i=>i.className='sr-item');
+  document.querySelectorAll('.chk-item').forEach(i=>i.classList.remove('on'));
+  document.querySelectorAll('.nd-item').forEach(i=>i.classList.remove('on'));
+  document.getElementById('cupoWarning').className='cupo-warning';
+  ['sri-Pasto','sri-Cali','sri-Medell\u00edn'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent='';el.className='sr-country-info';}});
+  setTimeout(()=>{btn.innerHTML='<span>Inscribirme al Congreso \u2192</span>';btn.style.background='';btn.disabled=false;},5000);
+}
+
+// STATS
+function updateStats(){
+  document.getElementById('st-total').textContent=registros.length;
+  document.getElementById('st-pasto').textContent=confirmedBySede('Pasto');
+  document.getElementById('st-cali').textContent=confirmedBySede('Cali');
+  document.getElementById('st-medellin').textContent=confirmedBySede('Medell\u00edn');
+  document.getElementById('st-confirmed').textContent=registros.filter(r=>r.estado==='confirmed').length;
+  document.getElementById('st-pending').textContent=registros.filter(r=>r.estado==='pending').length;
+  const ep=confirmedBySede('Pasto'),ec=confirmedBySede('Cali'),em=confirmedBySede('Medell\u00edn');
+  document.getElementById('cupo-pasto').textContent=Math.max(0,150-ep)+' cupos';
+  document.getElementById('cupo-cali').textContent='+'+Math.max(0,250-ec)+' disponibles';
+  document.getElementById('cupo-medellin').textContent='+'+Math.max(0,450-em)+' disponibles';
+}
+
+// FILTER & TABLE
+function setFilter(f,btn){
+  curFilter=f;
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderTable();
+}
+function renderTable(){
+  const srch=(document.getElementById('searchInput').value||'').toLowerCase();
+  let data=registros.filter(r=>{
+    if(curFilter==='confirmed')return r.estado==='confirmed';
+    if(curFilter==='pending')return r.estado==='pending';
+    if(curFilter!=='todos'&&r.sede!==curFilter&&r.sede!=='Todo el recorrido')return false;
+    if(srch){const h=(r.nombre+r.email+r.pais+r.org+r.ciudad+r.rol).toLowerCase();if(!h.includes(srch))return false;}
+    return true;
+  });
+  const tbody=document.getElementById('regTableBody'),empty=document.getElementById('emptyState');
+  if(data.length===0){tbody.innerHTML='';empty.style.display='block';return;}empty.style.display='none';
+  const stag=s=>{if(s==='Todo el recorrido')return '<span class="sede-tag tag-todo">Completo</span>';if(s==='Pasto')return '<span class="sede-tag tag-pasto">Pasto</span>';if(s==='Cali')return '<span class="sede-tag tag-cali">Cali</span>';if(s==='Medell\u00edn')return '<span class="sede-tag tag-medellin">Medell\u00edn</span>';return s;};
+  const ebadge=r=>{if(r.estado==='confirmed')return '<span class="status-badge st-confirmed">\u2713 Confirmado</span>';if(r.estado==='rejected')return '<span class="status-badge st-rejected">\u2715 Rechazado</span>';return '<span class="status-badge st-pending">\u29d6 Pendiente</span>';};
+  tbody.innerHTML=data.map((r,i)=>`<tr>
+    <td style="opacity:.4;font-size:12px">${i+1}</td>
+    <td><div style="font-weight:500">${r.nombre}</div><div style="font-size:11px;opacity:.45">${r.fecha}</div></td>
+    <td>${r.pais}</td>
+    <td><div>${r.org||'\u2014'}</div><div style="font-size:11px;opacity:.45">${r.anos||''}</div></td>
+    <td style="font-size:12px">${r.anos||'\u2014'}</td>
+    <td>${stag(r.sede)}</td>
+    <td style="font-size:12px">${r.rol||'\u2014'}</td>
+    <td style="font-size:11px;max-width:130px">${r.aporte||'\u2014'}</td>
+    <td style="font-size:11px">${r.comite||'No'}</td>
+    <td>${ebadge(r)}</td>
+    <td style="white-space:nowrap">
+      <button class="action-btn btn-confirm" onclick="changeStatus(${r.id},'confirmed')">\u2713</button>
+      <button class="action-btn btn-reject" onclick="changeStatus(${r.id},'rejected')">\u2715</button>
+      <button class="action-btn btn-detail" onclick="showDetail(${r.id})">Ver</button>
+    </td>
+  </tr>`).join('');
+}
+
+async function changeStatus(id,status){
+  const r=registros.find(x=>x.id===id);
+  if(r){r.estado=status;await saveData();updateStats();renderTable();renderCuposTable();checkCuposSede();}
+}
+
+// CUPOS POR PAIS - PANEL
+function addPaisCupo(){
+  const pais=document.getElementById('nuevo-pais').value;
+  if(!pais){alert('Selecciona un pa\u00eds');return;}
+  if(cuposPais[pais]){alert(pais+' ya est\u00e1 en la lista.');return;}
+  const p=parseInt(document.getElementById('np-pasto').value)||0;
+  const c=parseInt(document.getElementById('np-cali').value)||0;
+  const m=parseInt(document.getElementById('np-medellin').value)||0;
+  cuposPais[pais]={Pasto:p,Cali:c,'Medell\u00edn':m};
+  document.getElementById('nuevo-pais').value='';
+  renderCuposTable();
+}
+function delPais(p){if(!confirm('Eliminar cupos de '+p+'?'))return;delete cuposPais[p];renderCuposTable();}
+function updCupo(pais,sede,val){if(!cuposPais[pais])cuposPais[pais]={};cuposPais[pais][sede]=parseInt(val)||0;}
+async function saveCuposPais(){
+  await saveCuposData();
+  const t=document.getElementById('saveToast');t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+  checkCuposSede();
+}
+function renderCuposTable(){
+  const tbody=document.getElementById('cuposTableBody');
+  const paises=Object.keys(cuposPais);
+  if(!paises.length){tbody.innerHTML='<tr><td colspan="11" style="text-align:center;padding:30px;opacity:.4;font-size:13px">Ninguno a\u00fan. Agrega pa\u00edses arriba.</td></tr>';return;}
+  const bar=(used,total)=>{
+    if(!total)return '<span style="opacity:.3;font-size:11px">Sin l\u00edmite</span>';
+    const pct=Math.min(100,Math.round(used/total*100));
+    const col=pct>=100?'var(--rojo)':pct>=75?'var(--naranja)':'var(--verde)';
+    return `<div class="bar-wrap"><div class="cbar"><div class="cbar-fill" style="width:${pct}%;background:${col}"></div></div><span class="cpct" style="color:${col}">${used}/${total}</span></div>`;
+  };
+  tbody.innerHTML=paises.map(pais=>{
+    const cp=cuposPais[pais]||{};
+    const up=confirmedByPaisSede(pais,'Pasto');
+    const uc=confirmedByPaisSede(pais,'Cali');
+    const um=confirmedByPaisSede(pais,'Medell\u00edn');
+    const pEsc=pais.replace(/'/g,"\\'");
+    return `<tr>
+      <td style="font-weight:500">${pais}</td>
+      <td class="c"><input class="cnum" type="number" min="0" value="${cp.Pasto||0}" onchange="updCupo('${pEsc}','Pasto',this.value)"></td>
+      <td class="c" style="font-size:12px;color:rgba(250,243,224,.5)">${up}</td>
+      <td>${bar(up,cp.Pasto||0)}</td>
+      <td class="c"><input class="cnum" type="number" min="0" value="${cp.Cali||0}" onchange="updCupo('${pEsc}','Cali',this.value)"></td>
+      <td class="c" style="font-size:12px;color:rgba(250,243,224,.5)">${uc}</td>
+      <td>${bar(uc,cp.Cali||0)}</td>
+      <td class="c"><input class="cnum" type="number" min="0" value="${cp['Medell\u00edn']||0}" onchange="updCupo('${pEsc}','Medell\u00edn',this.value)"></td>
+      <td class="c" style="font-size:12px;color:rgba(250,243,224,.5)">${um}</td>
+      <td>${bar(um,cp['Medell\u00edn']||0)}</td>
+      <td><button class="del-btn" onclick="delPais('${pEsc}')">\u00d7</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// SEDE TOTAL CAPACITY BLOCKING
+function checkCuposSede(){
+  ['Pasto','Cali','Medell\u00edn'].forEach(sede=>{
+    const lleno=confirmedBySede(sede)>=CAP_SEDE[sede];
+    const el=document.querySelector('.sr-item[data-sede="'+sede+'"]');
+    if(!el)return;
+    const existing=el.querySelector('.sede-full-tag');
+    if(lleno){
+      el.style.opacity='.3';el.style.pointerEvents='none';el.style.cursor='not-allowed';
+      if(!existing){const t=document.createElement('span');t.className='sede-full-tag';t.style.cssText='font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--rojo);margin-top:3px;display:block;';t.textContent='\u2715 Sede llena';el.querySelector('.sr-inner').appendChild(t);}
+      if(selectedSede===sede){selectedSede=null;document.getElementById('f-sede').value='';el.className='sr-item';}
+    } else {el.style.opacity='';el.style.pointerEvents='';el.style.cursor='';if(existing)existing.remove();}
+  });
+  const todoEl=document.querySelector('.sr-item[data-sede="Todo el recorrido"]');
+  if(todoEl){
+    const anyFull=['Pasto','Cali','Medell\u00edn'].some(s=>confirmedBySede(s)>=CAP_SEDE[s]);
+    const existing=todoEl.querySelector('.sede-full-tag');
+    if(anyFull){todoEl.style.opacity='.3';todoEl.style.pointerEvents='none';todoEl.style.cursor='not-allowed';if(!existing){const t=document.createElement('span');t.className='sede-full-tag';t.style.cssText='font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--rojo);margin-top:3px;display:block;';t.textContent='\u2715 Sede llena';todoEl.querySelector('.sr-inner').appendChild(t);}}
+    else{todoEl.style.opacity='';todoEl.style.pointerEvents='';todoEl.style.cursor='';if(existing)existing.remove();}
+  }
+}
+
+// MODAL
+function showDetail(id){
+  const r=registros.find(x=>x.id===id);if(!r)return;
+  const sc=r.sede==='Pasto'?'var(--pasto)':r.sede==='Cali'?'var(--cali)':r.sede==='Medell\u00edn'?'var(--medellin)':'var(--rojo)';
+  let cupoInfo='';
+  if(cuposPais[r.pais]){
+    const sedes=r.sede==='Todo el recorrido'?['Pasto','Cali','Medell\u00edn']:[r.sede];
+    const parts=sedes.map(s=>{const u=confirmedByPaisSede(r.pais,s);const t=cuposPais[r.pais][s]||0;return t?s+': '+u+'/'+t:'';}).filter(Boolean);
+    if(parts.length)cupoInfo=parts.join(' \u00b7 ');
+  }
+  document.getElementById('modalBody').innerHTML=`
+    <div class="modal-name">${r.nombre}</div>
+    <div class="modal-org">${r.org||'Sin organizaci\u00f3n'} \u00b7 ${r.fecha}</div>
+    <div class="modal-tags">
+      <span class="sede-tag" style="background:rgba(255,255,255,.07);color:${sc};border:1px solid ${sc}">${r.sede}</span>
+      <span class="sede-tag" style="background:rgba(255,255,255,.05);color:rgba(250,243,224,.6);border:1px solid rgba(255,255,255,.1)">${r.estado==='confirmed'?'\u2713 Confirmado':r.estado==='rejected'?'\u2715 Rechazado':'\u29d6 Pendiente'}</span>
+      ${cupoInfo?`<span class="sede-tag" style="background:rgba(245,197,24,.1);color:var(--amarillo);border:1px solid rgba(245,197,24,.25)">Cupo ${r.pais}: ${cupoInfo}</span>`:''}
+    </div>
+    <div class="modal-grid">
+      <div class="modal-field"><label>Email</label><p>${r.email}</p></div>
+      <div class="modal-field"><label>Tel\u00e9fono</label><p>${r.tel||'\u2014'}</p></div>
+      <div class="modal-field"><label>Pa\u00eds</label><p>${r.pais}</p></div>
+      <div class="modal-field"><label>Ciudad</label><p>${r.ciudad||'\u2014'}</p></div>
+      <div class="modal-field"><label>G\u00e9nero</label><p>${r.genero||'\u2014'}</p></div>
+      <div class="modal-field"><label>Etnia</label><p>${r.etnia||'\u2014'}</p></div>
+      <div class="modal-field"><label>Rol</label><p>${r.rol||'\u2014'}</p></div>
+      <div class="modal-field"><label>A\u00f1os en CVC</label><p>${r.anos||'\u2014'}</p></div>
+      <div class="modal-field"><label>Aporte</label><p>${r.aporte||'\u2014'}</p></div>
+      <div class="modal-field"><label>Comit\u00e9</label><p>${r.comite||'\u2014'}</p></div>
+    </div>
+    ${r.desc?`<div class="modal-section"><h4>Proceso comunitario</h4><p style="font-size:13px;line-height:1.7;color:rgba(250,243,224,.7)">${r.desc}</p></div>`:''}
+    ${r.intereses&&r.intereses.length?`<div class="modal-section"><h4>C\u00edrculos de inter\u00e9s</h4><div class="modal-chips">${r.intereses.map(i=>'<span class="chip">'+i+'</span>').join('')}</div></div>`:''}
+    ${r.necesidades&&r.necesidades.length?`<div class="modal-section"><h4>Necesidades log\u00edsticas</h4><div class="modal-chips">${r.necesidades.map(n=>'<span class="chip">'+n+'</span>').join('')}</div></div>`:''}
+    ${r.notas?`<div class="modal-section"><h4>Comentarios</h4><p style="font-size:13px;line-height:1.7;color:rgba(250,243,224,.7)">${r.notas}</p></div>`:''}
+    <div class="modal-actions">
+      <button class="action-btn btn-confirm" style="padding:9px 20px;font-size:13px" onclick="changeStatus(${r.id},'confirmed');closeModal()">\u2713 Confirmar</button>
+      <button class="action-btn btn-reject" style="padding:9px 20px;font-size:13px" onclick="changeStatus(${r.id},'rejected');closeModal()">\u2715 Rechazar</button>
+      <button class="action-btn btn-detail" style="padding:9px 20px;font-size:13px" onclick="changeStatus(${r.id},'pending');closeModal()">\u29d6 Pendiente</button>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('show');}
+
+// EXPORT
+function exportCSV(){
+  const h=['#','Fecha','Nombre','Email','Tel','Pa\u00eds','Ciudad','G\u00e9nero','Organizaci\u00f3n','A\u00f1os CVC','Etnia','Rol','Sede','Aporte','Comit\u00e9','Estado','Intereses','Necesidades','Descripci\u00f3n','Notas'];
+  const rows=registros.map((r,i)=>[i+1,r.fecha,r.nombre,r.email,r.tel,r.pais,r.ciudad,r.genero,r.org,r.anos,r.etnia,r.rol,r.sede,r.aporte,r.comite,r.estado,(r.intereses||[]).join(' | '),(r.necesidades||[]).join(' | '),r.desc,r.notas].map(v=>'"'+(v||'').toString().replace(/"/g,'""')+'"').join(','));
+  const csv=[h.join(','),...rows].join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='inscritos-cvc-2026.csv';a.click();
+}
+
+loadData().then(()=>checkCuposSede());
+</script>
+</body>
+</html>
